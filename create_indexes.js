@@ -1,6 +1,11 @@
 // command run first:  mongosh --file create_indexes.js
 db = db.getSiblingDB("onlineStoreDB");
 
+// drop collections if exist
+["customers", "categories", "products", "orders"].forEach(function (name) {
+  db.getCollection(name).drop();
+});
+
 // customers
 db.createCollection("customers", {
   validator: {
