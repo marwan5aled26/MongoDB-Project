@@ -35,6 +35,15 @@ print("--- Update stock for " + productId + " ---");
 printjson(dbStore.products.updateOne({ _id: productId }, { $set: { stock: newStock } }));
 printjson(dbStore.products.findOne({ _id: productId }));
 
+// Query 5: Cancel an order (only if it is still Pending or Shipped)
+const cancelOrderId = "O005";
+print("--- Cancel order " + cancelOrderId + " ---");
+printjson(dbStore.orders.updateOne(
+  { _id: cancelOrderId, status: { $in: ["Pending", "Shipped"] } },
+  { $set: { status: "Cancelled", cancelledAt: new Date() } }
+));
+printjson(dbStore.orders.findOne({ _id: cancelOrderId }));
+
 // Query 6: Find products whose price is within a given range
 const minPrice = 500;
 const maxPrice = 2000;

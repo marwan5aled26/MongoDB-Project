@@ -60,14 +60,14 @@ The database has four collections: **customers**, **categories**, **products**, 
 
 ## 2. Where Embedding Was Used and Why
 
-- ****orders.items** (order items inside the order).** Each item belongs to exactly one order, and it is always read and written together with that order. Embedding gives a single read for the whole order and a single atomic write. This is the one-to-many case where children have one parent.
-- ****customers.address**.** A one-to-one relationship; the address is only used together with the customer.
+- **orders.items** (order items inside the order).** Each item belongs to exactly one order, and it is always read and written together with that order. Embedding gives a single read for the whole order and a single atomic write. This is the one-to-many case where children have one parent.
+- **customers.address**.** A one-to-one relationship; the address is only used together with the customer.
 
 ## 3. Where Referencing Was Used and Why
 
-- ****orders.customerId** → **customers**.** One customer places many orders. Embedding the customer in each order would duplicate customer data.
-- ****products.categoryId** → **categories**.** One category has many products. Embedding would duplicate category data in every product.
-- ****orders.items[].productId** → **products**.** Many orders contain the same product. The product keeps its own stock and current price, while the item keeps only the reference, quantity, and purchase-time price.
+- **orders.customerId** → **customers**.** One customer places many orders. Embedding the customer in each order would duplicate customer data.
+- **products.categoryId** → **categories**.** One category has many products. Embedding would duplicate category data in every product.
+- **orders.items[].productId** → **products**.** Many orders contain the same product. The product keeps its own stock and current price, while the item keeps only the reference, quantity, and purchase-time price.
 
 ## 4. Purpose and Stages of Each Aggregation Pipeline
 
