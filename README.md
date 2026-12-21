@@ -65,9 +65,9 @@ The database has four collections: **customers**, **categories**, **products**, 
 
 ## 3. Where Referencing Was Used and Why
 
-- **orders.customerId** → **customers**.** One customer places many orders. Embedding the customer in each order would duplicate customer data.
-- **products.categoryId** → **categories**.** One category has many products. Embedding would duplicate category data in every product.
-- **orders.items[].productId** → **products**.** Many orders contain the same product. The product keeps its own stock and current price, while the item keeps only the reference, quantity, and purchase-time price.
+- **orders.customerId** → **customers**. One customer places many orders. Embedding the customer in each order would duplicate customer data.
+- **products.categoryId** → **categories**. One category has many products. Embedding would duplicate category data in every product.
+- **orders.items[].productId** → **products**. Many orders contain the same product. The product keeps its own stock and current price, while the item keeps only the reference, quantity, and purchase-time price.
 
 ## 4. Purpose and Stages of Each Aggregation Pipeline
 
