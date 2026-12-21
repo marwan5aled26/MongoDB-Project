@@ -46,3 +46,244 @@ print("Products with invalid category: " + badProducts.length);
 print("Part 1 done: " + dbStore.customers.countDocuments() + " customers, "
   + dbStore.categories.countDocuments() + " categories, "
   + dbStore.products.countDocuments() + " products");
+
+
+// ===== Part 2: Orders  =====
+
+// Clear previous orders to allow re-running
+dbStore.orders.deleteMany({});
+
+// Insert 15 orders with embedded items
+dbStore.orders.insertMany([
+
+  {
+    _id: "O001",
+    customerId: "C001",
+    orderDate: new Date("2026-05-01"),
+    status: "Delivered",
+    items: [
+      { productId: "P001", unitPrice: 12000, quantity: 1 },
+      { productId: "P003", unitPrice: 1500, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O002",
+    customerId: "C002",
+    orderDate: new Date("2026-05-03"),
+    status: "Delivered",
+    items: [
+      { productId: "P004", unitPrice: 450, quantity: 2 },
+      { productId: "P005", unitPrice: 600, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O003",
+    customerId: "C003",
+    orderDate: new Date("2026-05-05"),
+    status: "Shipped",
+    items: [
+      { productId: "P002", unitPrice: 28000, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O004",
+    customerId: "C004",
+    orderDate: new Date("2026-05-07"),
+    status: "Delivered",
+    items: [
+      { productId: "P006", unitPrice: 250, quantity: 3 },
+      { productId: "P007", unitPrice: 1100, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O005",
+    customerId: "C005",
+    orderDate: new Date("2026-05-10"),
+    status: "Pending",
+    items: [
+      { productId: "P008", unitPrice: 3200, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O006",
+    customerId: "C006",
+    orderDate: new Date("2026-05-12"),
+    status: "Delivered",
+    items: [
+      { productId: "P009", unitPrice: 1800, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O007",
+    customerId: "C007",
+    orderDate: new Date("2026-05-15"),
+    status: "Cancelled",
+    items: [
+      { productId: "P010", unitPrice: 950, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O008",
+    customerId: "C008",
+    orderDate: new Date("2026-05-18"),
+    status: "Shipped",
+    items: [
+      { productId: "P001", unitPrice: 12000, quantity: 1 },
+      { productId: "P004", unitPrice: 450, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O009",
+    customerId: "C001",
+    orderDate: new Date("2026-06-01"),
+    status: "Delivered",
+    items: [
+      { productId: "P002", unitPrice: 28000, quantity: 1 },
+      { productId: "P003", unitPrice: 1500, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O010",
+    customerId: "C002",
+    orderDate: new Date("2026-06-05"),
+    status: "Pending",
+    items: [
+      { productId: "P006", unitPrice: 250, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O011",
+    customerId: "C003",
+    orderDate: new Date("2026-06-10"),
+    status: "Delivered",
+    items: [
+      { productId: "P008", unitPrice: 3200, quantity: 1 },
+      { productId: "P009", unitPrice: 1800, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O012",
+    customerId: "C004",
+    orderDate: new Date("2026-06-15"),
+    status: "Shipped",
+    items: [
+      { productId: "P005", unitPrice: 600, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O013",
+    customerId: "C005",
+    orderDate: new Date("2026-06-20"),
+    status: "Delivered",
+    items: [
+      { productId: "P007", unitPrice: 1100, quantity: 1 },
+      { productId: "P010", unitPrice: 950, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O014",
+    customerId: "C006",
+    orderDate: new Date("2026-07-01"),
+    status: "Pending",
+    items: [
+      { productId: "P001", unitPrice: 12000, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O015",
+    customerId: "C007",
+    orderDate: new Date("2026-07-05"),
+    status: "Delivered",
+    items: [
+      { productId: "P002", unitPrice: 28000, quantity: 1 },
+      { productId: "P005", unitPrice: 600, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O016",
+    customerId: "C008",
+    orderDate: new Date("2026-07-10"),
+    status: "Delivered",
+    items: [
+      { productId: "P003", unitPrice: 1500, quantity: 2 },
+      { productId: "P006", unitPrice: 250, quantity: 3 },
+      { productId: "P009", unitPrice: 1800, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O017",
+    customerId: "C001",
+    orderDate: new Date("2026-07-15"),
+    status: "Shipped",
+    items: [
+      { productId: "P008", unitPrice: 3200, quantity: 1 },
+      { productId: "P010", unitPrice: 950, quantity: 2 },
+      { productId: "P001", unitPrice: 12000, quantity: 1 },
+      { productId: "P004", unitPrice: 450, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O018",
+    customerId: "C004",
+    orderDate: new Date("2026-07-20"),
+    status: "Pending",
+    items: [
+      { productId: "P004", unitPrice: 450, quantity: 2 },
+      { productId: "P009", unitPrice: 1800, quantity: 1 },
+      { productId: "P005", unitPrice: 600, quantity: 2 }
+    ]
+  },
+
+  {
+    _id: "O019",
+    customerId: "C006",
+    orderDate: new Date("2026-07-25"),
+    status: "Cancelled",
+    items: [
+      { productId: "P002", unitPrice: 28000, quantity: 1 },
+      { productId: "P003", unitPrice: 1500, quantity: 2 },
+      { productId: "P006", unitPrice: 250, quantity: 1 },
+      { productId: "P010", unitPrice: 950, quantity: 1 }
+    ]
+  },
+
+  {
+    _id: "O020",
+    customerId: "C002",
+    orderDate: new Date("2026-07-30"),
+    status: "Delivered",
+    items: [
+      { productId: "P005", unitPrice: 600, quantity: 2 },
+      { productId: "P007", unitPrice: 1100, quantity: 1 },
+      { productId: "P008", unitPrice: 3200, quantity: 1 }
+    ]
+  }
+
+]);
+
+// Check orders
+print("Part 2 done: " + dbStore.orders.countDocuments() + " orders");
+
+print("Orders with missing customer references: " +
+  dbStore.orders.countDocuments({
+    customerId: { $nin: dbStore.customers.distinct("_id") }
+  }));
+
+print("Total orders: " + dbStore.orders.countDocuments());

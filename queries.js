@@ -5,6 +5,29 @@ const selectedCategory = "CAT01";
 print("--- Products in category " + selectedCategory + " ---");
 printjson(dbStore.products.find({ categoryId: selectedCategory }).toArray());
 
+// Query 2: Find orders placed by a specific customer
+const selectedCustomer = "C001";
+print("--- Orders for customer " + selectedCustomer + " ---");
+printjson(
+  dbStore.orders.find({
+    customerId: selectedCustomer
+  }).toArray()
+);
+
+// Query 3: Find orders within a specified date range
+const startDate = new Date("2026-05-01");
+const endDate = new Date("2026-06-02");
+print("--- Orders between " + startDate.toDateString()
+  + " and " + endDate.toDateString() + " ---");
+printjson(
+  dbStore.orders.find({
+    orderDate: {
+      $gte: startDate,
+      $lt: endDate
+    }
+  }).sort({ orderDate: 1 }).toArray()
+);
+
 // Query 4: Update the stock quantity of a product
 const productId = "P001";
 const newStock = 45;
