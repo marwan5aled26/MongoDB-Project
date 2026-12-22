@@ -72,12 +72,25 @@ The database has four collections: **customers**, **categories**, **products**, 
 ## 4. Purpose and Stages of Each Aggregation Pipeline
 
 ### 4.1 Order Summary
-- **Purpose:** TODO
-- **Stages:** TODO
+- **Purpose:** Show a summary of each non-cancelled order, including the customer name and order total.
+- **Stages:**
+  - `$match`: Excludes cancelled orders.
+  - `$lookup`: Retrieves the customer document using `customerId`.
+  - `$unwind`: Extracts the matched customer document.
+  - `$project`: Displays the order ID, customer name, order date, items, and calculates `orderTotal` from item quantity and unit price.
 
 ### 4.2 Sales per Category
-- **Purpose:** TODO
-- **Stages:** TODO
+- **Purpose:** Calculate the number of items sold and total sales for each category, excluding cancelled orders.
+- **Stages:**
+  - `$match`: Excludes cancelled orders.
+  - `$unwind`: Separates embedded order items.
+  - `$lookup`: Retrieves product information using `items.productId`.
+  - `$unwind`: Extracts the matched product document.
+  - `$lookup`: Retrieves category information using `product.categoryId`.
+  - `$unwind`: Extracts the matched category document.
+  - `$group`: Groups items by category and calculates `numberOfItems` and `totalSales`.
+  - `$sort`: Sorts categories by total sales in descending order.
+  - `$project`: Displays the category name, number of items sold, and total sales.
 
 ### 4.3 Top-Selling Products
 

@@ -1,5 +1,108 @@
 const dbStore = db.getSiblingDB("onlineStoreDB");
 
+// ===== Member 4: Aggregations =====
+
+
+//pipeline 1: Order Summary:
+print("--- Order Summary ---");
+
+printjson(
+  dbStore.orders.aggregate([
+    {
+      $match: { status: { $ne: "Cancelled" } }
+    },
+    {
+      $lookup: {
+        from: "customers",
+        localField: "customerId",
+        foreignField: "_id",
+        as: "customer"
+      }
+    },
+    {
+      $unwind: "$customer"
+    },
+    {
+      $project: {
+        _id: 0,
+        orderId: "$_id",
+        customerName: "$customer.name",
+        orderDate: 1,
+        items: 1,
+        orderTotal: {
+          $sum: {
+            $map: {
+              input: "$items",
+              as: "item",
+              in: {
+                $multiply: [
+                  "$$item.unitPrice",
+                  "$$item.quantity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]).toArray()
+);
+
+
+//pipelin 2: Sales per Category
+print("--- Sales per Category ---");
+printjson(
+  dbStore.orders.aggregate([
+    {
+      $match: { status: { $ne: "Cancelled" } }
+    },
+    {
+      $unwind: "$items"
+    },
+    {
+      $lookup: {
+        from: "products",
+        localField: "items.productId",
+        foreignField: "_id",
+        as: "product"
+      }
+    },
+    {
+      $unwind: "$product"
+    },
+    {
+      $lookup: {
+        from: "categories",
+        localField: "product.categoryId",
+        foreignField: "_id",
+        as: "category"
+      }
+    },
+    {
+      $unwind: "$category"
+    },
+    {
+      $group: {
+        _id: "$category.name",
+        numberOfItems: { $sum: "$items.quantity" },
+        totalSales: { $sum: { $multiply: ["$items.quantity", "$items.unitPrice"] } },
+        category: { $first: "$category.name" }
+      }
+    },
+    {
+      $sort: { totalSales: -1 }
+    },
+    {
+      $project: {
+        _id: 0,
+        numberOfItems: 1,
+        totalSales: 1,
+        category: 1
+      }
+    }
+  ]).toArray()
+);
+
 
 // ===== Member 5: Aggregations =====
 
