@@ -80,12 +80,28 @@ The database has four collections: **customers**, **categories**, **products**, 
 - **Stages:** TODO
 
 ### 4.3 Top-Selling Products
-- **Purpose:** TODO
-- **Stages:** TODO
+
+- **Purpose:** Rank products by the total quantity sold, excluding cancelled orders.
+- **Stages:**
+  - `$match`: Excludes cancelled orders.
+  - `$unwind`: Separates embedded order items.
+  - `$group`: Groups items by product ID and calculates the total quantity sold.
+  - `$lookup`: Retrieves product information from the products collection.
+  - `$unwind`: Extracts the matched product document.
+  - `$sort`: Sorts products by total quantity sold in descending order.
+  - `$project`: Displays the product ID, product name, and total quantity sold.
 
 ### 4.4 Customer Spending
-- **Purpose:** TODO
-- **Stages:** TODO
+
+- **Purpose:** Calculate the total amount spent and number of non-cancelled orders per customer.
+- **Stages:**
+  - `$match`: Excludes cancelled orders.
+  - `$project`: Calculates each order's total using `$map`, `$multiply`, and `$sum`.
+  - `$group`: Groups orders by customer ID, calculates total spending, and counts orders.
+  - `$lookup`: Retrieves customer information from the customers collection.
+  - `$unwind`: Extracts the matched customer document.
+  - `$sort`: Sorts customers by total spending in descending order.
+  - `$project`: Displays the customer ID, customer name, total spending, and number of orders.
 
 ## 5. Additional Collections and Assumptions
 
