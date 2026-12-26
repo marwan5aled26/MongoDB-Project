@@ -1,3 +1,5 @@
+// command:  mongosh --file queries.js
+
 const dbStore = db.getSiblingDB("onlineStoreDB");
 
 // Query 1: Find all products in a selected category

@@ -1,9 +1,8 @@
+// command:  mongosh --file aggregations.js
+
 const dbStore = db.getSiblingDB("onlineStoreDB");
 
-// ===== Member 4: Aggregations =====
-
-
-//pipeline 1: Order Summary:
+// Pipeline 1: Order Summary:
 print("--- Order Summary ---");
 
 printjson(
@@ -49,7 +48,7 @@ printjson(
 );
 
 
-//pipelin 2: Sales per Category
+// Pipeline 2: Sales per Category
 print("--- Sales per Category ---");
 printjson(
   dbStore.orders.aggregate([
@@ -102,9 +101,6 @@ printjson(
     }
   ]).toArray()
 );
-
-
-// ===== Member 5: Aggregations =====
 
 // Pipeline 3: Top-Selling Products
 print("--- Top-Selling Products ---");
@@ -208,4 +204,3 @@ printjson(
     }
   ]).toArray()
 );
-

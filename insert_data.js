@@ -1,4 +1,6 @@
-// ===== Part 1: customers, categories, products (Member 2) =====
+// command:  mongosh --file insert_data.js
+
+// ===== Part 1: customers, categories, products
 const dbStore = db.getSiblingDB("onlineStoreDB");
 
 // allow re-running this file (indexes and validators stay) to prevent error
