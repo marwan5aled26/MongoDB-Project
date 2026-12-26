@@ -60,8 +60,8 @@ The database has four collections: **customers**, **categories**, **products**, 
 
 ## 2. Where Embedding Was Used and Why
 
-- **orders.items** (order items inside the order).** Each item belongs to exactly one order, and it is always read and written together with that order. Embedding gives a single read for the whole order and a single atomic write. This is the one-to-many case where children have one parent.
-- **customers.address**.** A one-to-one relationship; the address is only used together with the customer.
+- **orders.items** (order items inside the order). Each item belongs to exactly one order, and it is always read and written together with that order. Embedding gives a single read for the whole order and a single atomic write. This is the one-to-many case where children have one parent.
+- **customers.address**. A one-to-one relationship; the address is only used together with the customer.
 
 ## 3. Where Referencing Was Used and Why
 
@@ -118,7 +118,7 @@ The database has four collections: **customers**, **categories**, **products**, 
 
 ## 5. Additional Collections and Assumptions
 
-**Additional collections:** none until now.
+**Additional collections:** none.
 
 **Assumptions:**
 
